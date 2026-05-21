@@ -5,6 +5,9 @@ import clsx from "clsx";
 import {SubscriptionCardProps} from "@/type";
 
 const SubscriptionCard = ({ name, price, currency, category, plan, renewalDate, color, icon, billing, onPress, expanded, paymentMethod, startDate, status } : SubscriptionCardProps) => {
+
+    const fallback = 'Not provided';
+
     return (
         <Pressable onPress={onPress} className={clsx('sub-card', expanded ? 'sub-card-expanded' : 'bg-card')} style={ !expanded && color ? {backgroundColor: color} : undefined}>
             <View className="sub-head">
@@ -18,7 +21,7 @@ const SubscriptionCard = ({ name, price, currency, category, plan, renewalDate, 
                     <View className="sub-copy">
                         <Text className="sub-title" numberOfLines={1}>{name}</Text>
                         <Text numberOfLines={1} ellipsizeMode="tail" className="sub-meta">
-                            {category?.trim() || plan?.trim() || (renewalDate ? `Next billing on ${formatSubscriptionDateTime(renewalDate)}` : '' )}
+                            {category?.trim() || plan?.trim() || (renewalDate ? `Next billing on ${formatSubscriptionDateTime(renewalDate)}` : fallback )}
                         </Text>
                     </View>
                 </View>
@@ -49,21 +52,21 @@ const SubscriptionCard = ({ name, price, currency, category, plan, renewalDate, 
                         <View className="sub-row">
                             <View className="sub-row-copy">
                                 <Text className="sub-label">Started:</Text>
-                                <Text className="sub-value" numberOfLines={1} ellipsizeMode="tail">{startDate ? formatSubscriptionDateTime(startDate) : '' }</Text>
+                                <Text className="sub-value" numberOfLines={1} ellipsizeMode="tail">{startDate ? formatSubscriptionDateTime(startDate) :fallback }</Text>
                             </View>
                         </View>
 
                         <View className="sub-row">
                             <View className="sub-row-copy">
                                 <Text className="sub-label">Renewal date:</Text>
-                                <Text className="sub-value" numberOfLines={1} ellipsizeMode="tail">{renewalDate ? formatSubscriptionDateTime(renewalDate) : ''}</Text>
+                                <Text className="sub-value" numberOfLines={1} ellipsizeMode="tail">{renewalDate ? formatSubscriptionDateTime(renewalDate) :fallback}</Text>
                             </View>
                         </View>
 
                         <View className="sub-row">
                             <View className="sub-row-copy">
                                 <Text className="sub-label">Status:</Text>
-                                <Text className="sub-value" numberOfLines={1} ellipsizeMode="tail">{status ? formatStatusLabel(status) : ''}</Text>
+                                <Text className="sub-value" numberOfLines={1} ellipsizeMode="tail">{status ? formatStatusLabel(status) :fallback}</Text>
                             </View>
                         </View>
                     </View>
