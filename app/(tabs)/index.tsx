@@ -12,12 +12,16 @@ import ListHeading from "@/components/ListHeading";
 import UpComingSubscriptionCard from "@/components/UpComingSubscriptionCard";
 import SubscriptionCard from "@/components/SubscriptionCard";
 import {useState} from "react";
+import {useUser} from "@clerk/expo";
 
 const SafeAreaView = styled(RNSafeAreaView);
 
 export default function Index() {
 
     const [expandedSubscriptionId, setExpandedSubscriptionId] = useState<string | null>(null);
+    const { user } = useUser();
+
+    const fullName = [user?.firstName, user?.lastName].filter(Boolean).join(" ") || null;
 
   return (
       <SafeAreaView className="flex-1 bg-background p-5">
@@ -28,7 +32,7 @@ export default function Index() {
                           <View className="home-header">
                               <View className="home-user">
                                   <Image source={images.avatar} className="home-avatar" resizeMode="contain"/>
-                                  <Text className="home-user-name">{HOME_USER.name}</Text>
+                                  <Text className="home-user-name">{fullName}</Text>
                               </View>
 
                               <Image source={icons.add} className="home-add-icon" resizeMode="contain"/>
