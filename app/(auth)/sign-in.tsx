@@ -13,6 +13,7 @@ import {
 } from "react-native";
 import { SafeAreaView as RNSafeAreaView } from "react-native-safe-area-context";
 import { styled } from "nativewind";
+import {posthog} from "@/src/config/posthog";
 
 const SafeAreaView = styled(RNSafeAreaView);
 
@@ -76,6 +77,11 @@ export default function SignIn() {
             router.replace((url.startsWith("http") ? "/(tabs)" : url) as Href);
           },
         });
+
+        posthog.capture("Sign-in", {
+            "email": email
+        });
+
       } else {
         setGlobalError("Sign-in could not be completed. Please try again.");
       }

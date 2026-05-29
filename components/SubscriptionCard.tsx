@@ -38,7 +38,7 @@ const SubscriptionCard = ({ name, price, currency, category, plan, renewalDate, 
                         <View className="sub-row">
                             <View className="sub-row-copy">
                                 <Text className="sub-label">Payment:</Text>
-                                <Text className="sub-value" numberOfLines={1} ellipsizeMode="tail">{paymentMethod.trim()}</Text>
+                                <Text className="sub-value" numberOfLines={1} ellipsizeMode="tail">{paymentMethod?.trim() || fallback}</Text>
                             </View>
                         </View>
 

@@ -13,6 +13,7 @@ import { useState } from "react";
 import clsx from "clsx";
 import dayjs from "dayjs";
 import { icons } from "@/constants/icons";
+import { posthog } from "@/src/config/posthog"
 
 interface CreateSubscriptionModalProps {
     visible: boolean;
@@ -78,6 +79,15 @@ export default function CreateSubscriptionModal({
         };
 
         onSubmit(subscription);
+
+        posthog.capture("subscription_created", {
+            name: subscription.name.trim(),
+            price: subscription.price,
+            currency: subscription.currency,
+            billing: subscription.billing,
+            category: subscription.category,
+        })
+
         resetForm();
     }
 
